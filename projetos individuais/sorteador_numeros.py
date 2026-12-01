@@ -17,7 +17,7 @@ def sorteador():
                 break
 
         lista.append(numero)
-        return
+    return
 
 sorteador()
 lista.sort()
