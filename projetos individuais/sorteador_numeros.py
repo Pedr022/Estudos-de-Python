@@ -4,22 +4,22 @@ def sortear(inicio, fim):
     import random
     return random.randint(inicio, fim)
 
-def sorteador():
+def sorteador(total_jogos, qntd_chutes):
     global lista
     
-    for e in range(15):
-        numero = sortear(1,25)
+    for e in range(qntd_chutes):
+        numero = sortear(1,total_jogos)
 
         while True:
             if numero in lista:
-                numero = sortear(1,25)
+                numero = sortear(1,total_jogos)
             else:
                 break
 
         lista.append(numero)
     return
 
-sorteador()
+sorteador(25, 15)
 lista.sort()
 
 for num in lista:
