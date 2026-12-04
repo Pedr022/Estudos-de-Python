@@ -3,6 +3,12 @@
 # 2. Identifique o maior tempo de resposta (TEMPO_MS) registrado para requisições com status 200.
 # 3. Retorne um resumo ordenado pelos IPs com mais acessos.
 
+print('''
+============================
+Analisador de logs de acesso
+============================
+''')
+
 logs = [
     # IP - STATUS - TEMPO_MS
     "192.168.1.10 - 200 - 45",
@@ -33,7 +39,8 @@ def analyze_logs(list_logs):
     for ip in n_request:
         print(f'ip: {ip:>15}   -   requesições: {n_request[ip]}')
 
-    print(f'\nMaior tempo de resposta do servidor com status 200: {max_time:.0f}ms')
+    print(f'\nMaior tempo de resposta do servidor com status 200: {max_time:.0f} ms')
+    print('-' * (55 + int(len(list(f'{max_time:.0f}')))))
 
     return n_request
 

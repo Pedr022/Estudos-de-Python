@@ -3,6 +3,11 @@
 
 # 1. Separe as portas em duas listas: conhecidas (presentes em politicas) e desconhecidas (ausentes em politicas).
 # 2. Exiba cada porta conhecida acompanhada do respectivo serviço.
+print('''
+==============================
+Validador de portas e serviços
+==============================
+''')
 
 def auditar_portas(portas_abertas, politicas):
     conhecidas = []
@@ -21,5 +26,6 @@ def auditar_portas(portas_abertas, politicas):
     print('\nPortas desconhecidas:')
     for porta in desconhecidas:
         print(f'Porta: {porta:>10}  -  Serviço desconhecido')
+    print('-' * (42))
 
 auditar_portas([22, 80, 443, 8080, 3306], {22: 'SSH', 80: 'HTTP', 443: 'HTTPS', 3306: 'MySQL'})
