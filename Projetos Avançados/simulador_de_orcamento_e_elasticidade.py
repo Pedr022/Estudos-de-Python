@@ -18,18 +18,26 @@ def calcular_receita_total(cenarios):
     return receita
 
 def identificar_maior_cenario(cenarios):
-    maior_receita = 0
+    if not cenarios:
+        return None, None
+    
+    maior_receita = float('-inf')
     maior_cenario = None
-    diferenca_percentual = 0
+    diferenca_percentual = None
 
-    for i in range(len(cenarios)):
-        preco, quantidade, receita_cenario = cenarios[i]
-
+    for i, (preco, quantidade, receita_cenario) in enumerate(cenarios):
         if receita_cenario > maior_receita:
-            if maior_cenario is not None:
-                diferenca_percentual = ((receita_cenario - maior_receita) / maior_receita) * 100
             maior_receita = receita_cenario
             maior_cenario = (preco, quantidade, receita_cenario)
+
+            if i == 0:
+                diferenca_percentual = None
+            else:
+                receita_anterior = cenarios[i - 1][2]
+                if receita_anterior != 0:
+                    diferenca_percentual = ((receita_cenario - receita_anterior) / receita_anterior) * 100
+                else:
+                    diferenca_percentual = None
 
     return maior_cenario, diferenca_percentual
 
