@@ -2,6 +2,12 @@
 # 1. Converta valores numéricos inteiros para int e booleanos (true/false, sem distinção de maiúsculas/minúsculas) para bool.
 # 2. Levante ou registre um aviso claro caso encontre uma linha sem o separador =.
 
+print('''
+==============================
+parser de configuração simples
+==============================
+''')
+
 def leitorTexto(texto):
     lista_texto = texto.split('\n')
     lista_conteudo = []
@@ -25,7 +31,6 @@ def leitorTexto(texto):
         lista_conteudo.append((chave, valor))
 
     return lista_conteudo
-
 
 texto = '''valor=3
 resultado=4
