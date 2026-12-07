@@ -13,36 +13,40 @@ def leitorTexto(texto):
     lista_conteudo = []
 
     for x, lin in enumerate(lista_texto):
+        lin = lin.strip()
+
         if lin == '' or lin.startswith('#'):
             continue
 
         try:
-            chave, valor = lin.split('=')
+            chave, valor = lin.split('=',1)
+            chave, valor = chave.strip(), valor.strip()
         except ValueError:
             print(f'Erro, linha sem separador, linha: {x+1}')
+            continue
 
         if valor.isdigit():
-            int(valor)
+            valor = int(valor)
         elif valor.lower() == 'true':
             valor = True
         elif valor.lower() == 'false':
             valor = False
 
-        lista_conteudo.append((chave, valor))
+        lista_conteudo.append((chave,valor))
 
     return lista_conteudo
 
-texto = '''valor=3
+texto = '''valor = 3 
 resultado=4
 61
-
+      
 ola=3
 oioioi
 value=truE
 falsificado=FALSE
 olaolaola=True
 #coment
-vinte=42.7
+vinte=42.7=2
 #comentario'''
 
 print(leitorTexto(texto))
