@@ -48,4 +48,4 @@ maior_cenario, diferenca_percentual = identificar_maior_cenario(receita_por_cena
 
 print(f'Preço: R$ {maior_cenario[0]:.2f}\nQuantidade: {maior_cenario[1]}\nReceita do cenário: R$ {maior_cenario[2]:.2f}')
 print(f'\nDiferença percentual em relação ao cenário anterior: {diferenca_percentual:.2f}%')
-print('-' * (54 + int(len(list(f'{diferenca_percentual:.2f}')))))
+print('-' * (54 + len(list(f'{diferenca_percentual:.2f}'))))

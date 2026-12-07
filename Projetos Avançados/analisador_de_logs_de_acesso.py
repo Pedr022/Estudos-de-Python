@@ -40,7 +40,7 @@ def analyze_logs(list_logs):
         print(f'ip: {ip:>15}   -   requesições: {n_request[ip]}')
 
     print(f'\nMaior tempo de resposta do servidor com status 200: {max_time:.0f} ms')
-    print('-' * (55 + int(len(list(f'{max_time:.0f}')))))
+    print('-' * (55 + len(list(f'{max_time:.0f}'))))
 
     return n_request
 
