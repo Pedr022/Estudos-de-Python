@@ -13,12 +13,15 @@ def auditar_portas(portas_abertas, politicas):
     conhecidas = []
     desconhecidas = []
 
-    for porta in portas_abertas:
+    for porta in dict.fromkeys(portas_abertas):
         if porta in politicas:
-            conhecidas.append([porta, politicas[porta]])
+            conhecidas.append((porta, politicas[porta]))
         else:
             desconhecidas.append(porta)
 
+    return conhecidas, desconhecidas
+
+def escrever_resumo(conhecidas, desconhecidas):
     print('Portas conhecidas:')
     for porta, servico in conhecidas:
         print(f'Porta: {porta:>10}  -  Serviço: {servico:>10}')
@@ -28,4 +31,5 @@ def auditar_portas(portas_abertas, politicas):
         print(f'Porta: {porta:>10}  -  Serviço desconhecido')
     print('-' * (42))
 
-auditar_portas([22, 80, 443, 8080, 3306], {22: 'SSH', 80: 'HTTP', 443: 'HTTPS', 3306: 'MySQL'})
+conhecido, desconhecido = auditar_portas([22, 80, 443, 8080, 3306, 80], {22: 'SSH', 80: 'HTTP', 443: 'HTTPS', 3306: 'MySQL'})
+escrever_resumo(conhecido, desconhecido)
