@@ -9,7 +9,6 @@
 # Conjunto de registros de exemplo:
 
 from collections import Counter
-import re
 import ipaddress
 
 print('''
