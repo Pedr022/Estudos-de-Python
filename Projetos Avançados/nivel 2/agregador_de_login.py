@@ -8,14 +8,15 @@
 # Garanta que entradas com espaços em volta dos campos (ex.: " admin ; 10.0.0.1 ; FALSE ") sejam tratadas corretamente.
 # Conjunto de registros de exemplo:
 
+from collections import Counter
+import re
+import ipaddress
+
 print('''
 ===============================
 Agregador de tentativas e login
 ===============================
 ''')
-
-from collections import Counter
-import re
 
 def contador_falses(lista_registros):
     try:
@@ -27,22 +28,11 @@ def contador_falses(lista_registros):
         print('Lista de registros está com valores incorretos!')
         return None
 
-def count_falhas_sem_sucesso(lista_registros, lista_falhas):
-    cont_falhas_sem_sucesso = []
-    
-    for IP in dict.fromkeys(lista_falhas):
-        verificador = True
+def count_falhas_sem_sucesso(lista_registros):
+    ips_com_falhas = set([e[1] for e in lista_registros if e[-1].lower() == 'false'])
+    ips_com_sucesso = set([e[1] for e in lista_registros if e[-1].lower() == 'true'])
 
-        for reg in lista_registros:
-            if IP[0] == reg[1]:
-                if reg[2].lower() == 'true':
-                    verificador = False
-                    break
-        
-        if verificador:
-            cont_falhas_sem_sucesso.append(IP[0])
-
-    return cont_falhas_sem_sucesso
+    return (ips_com_falhas - ips_com_sucesso)
 
 def processa_dados(registros):
     lista_valores = []
@@ -58,19 +48,18 @@ def processa_dados(registros):
                 continue
 
             usuario, ip, sucesso = (valor.strip() for valor in campos)
-            sucesso = ''.join(re.findall(r'[a-zA-Z]', sucesso))
         except ValueError:
             continue
 
-        if not re.findall(r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", ip):
+        if not ipaddress.ip_address(ip):
             continue
-        if sucesso.lower() != 'false' and sucesso.lower() != 'true':
+        if sucesso.lower() not in ('true', 'false'):
             continue
 
         lista_valores.append((usuario, ip, sucesso))
 
     contagem = contador_falses(lista_valores)
-    cont_falhas_sem_sucesso = count_falhas_sem_sucesso(lista_valores, contagem)
+    cont_falhas_sem_sucesso = count_falhas_sem_sucesso(lista_valores)
 
     return dict(contagem), set(cont_falhas_sem_sucesso)
 
