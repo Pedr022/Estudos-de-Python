@@ -54,7 +54,7 @@ def processa_dados(registros):
 
         try:
             campos = lin.split(';')
-            if len(campos) > 3:
+            if len(campos) != 3:
                 continue
 
             usuario, ip, sucesso = (valor.strip() for valor in campos)
