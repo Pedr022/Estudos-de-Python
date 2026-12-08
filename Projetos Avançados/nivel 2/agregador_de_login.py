@@ -53,7 +53,11 @@ def processa_dados(registros):
             continue
 
         try:
-            usuario, ip, sucesso = (valor.strip() for valor in lin.split(';',2))
+            campos = lin.split(';')
+            if len(campos) > 3:
+                continue
+
+            usuario, ip, sucesso = (valor.strip() for valor in campos)
             sucesso = ''.join(re.findall(r'[a-zA-Z]', sucesso))
         except ValueError:
             continue
